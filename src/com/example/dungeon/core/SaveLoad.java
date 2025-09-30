@@ -5,6 +5,7 @@ import com.example.dungeon.model.*;
 import java.io.*;
 import java.nio.file.*;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -55,6 +56,8 @@ public class SaveLoad {
                     case "Key" -> p.getInventory().add(new Key(t[1]));
                     case "Weapon" -> p.getInventory().add(new Weapon(t[1], 3));
                     default -> {
+                        // Добавляем обработку по умолчанию для неизвестных типов
+                        p.getInventory().add(new Potion(t[1], 5));
                     }
                 }
             }
@@ -87,7 +90,11 @@ public class SaveLoad {
                     w.write("ts,player,score");
                     w.newLine();
                 }
-                w.write(LocalDateTime.now() + "," + player + "," + score);
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                LocalDateTime now = LocalDateTime.now();
+                String dateTimeString = now.format(formatter);
+                w.write(dateTimeString + "," + player + "," + score);
+                //w.write(LocalDateTime.now() + "," + player + "," + score);
                 w.newLine();
             }
         } catch (IOException e) {

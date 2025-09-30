@@ -1,6 +1,7 @@
 package com.example.dungeon.model;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Room {
     private final String name;
@@ -37,10 +38,13 @@ public class Room {
     public String describe() {
         StringBuilder sb = new StringBuilder(name + ": " + description);
         if (!items.isEmpty()) {
-            sb.append("\nПредметы: ").append(String.join(", ", items.stream().map(Item::getName).toList()));
+            sb.append("\nПредметы: ").append(items.stream()
+                .map(Item::getName)
+                .collect(Collectors.joining(", ")));
         }
         if (monster != null) {
-            sb.append("\nВ комнате монстр: ").append(monster.getName()).append(" (ур. ").append(monster.getLevel()).append(")");
+            sb.append("\nВ комнате монстр: ").append(monster.getName())
+              .append(" (ур. ").append(monster.getLevel()).append(")");
         }
         if (!neighbors.isEmpty()) {
             sb.append("\nВыходы: ").append(String.join(", ", neighbors.keySet()));
